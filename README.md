@@ -1,3 +1,8 @@
+[![DOI](https://zenodo.org/badge/github/1508887107.svg)](https://doi.org/10.5281/zenodo.25574278)
+
+- **Software DOI (`mh-bench v2.0.0`):** `10.5281/zenodo.25574278` (https://doi.org/10.5281/zenodo.25574278)
+- **White Paper DOI (`v2.0-rc3`):** `10.5281/zenodo.25574365` (https://doi.org/10.5281/zenodo.25574365)
+
 # mh-bench v2.0 — Machine Hermeneutics Verification Suite
 
 Official deterministic reference implementation and automated `pytest` autograder companion to *Machine Hermeneutics, Second Edition* and the *Machine Hermeneutics Laboratory Manual*.
