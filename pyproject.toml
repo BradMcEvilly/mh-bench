@@ -1,0 +1,24 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "mh-bench"
+version = "2.0.0"
+description = "Machine Hermeneutics Edition 2: Deterministic Mechanistic Verification & Institutional Audit Suite"
+readme = "README.md"
+requires-python = ">=3.10"
+license = {text = "Apache-2.0"}
+authors = [{name = "Brad McEvilly"}]
+dependencies = [
+    "numpy>=1.24",
+    "scipy>=1.10",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=7.4"]
+torch = ["torch>=2.2", "transformers>=4.44"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-v"
