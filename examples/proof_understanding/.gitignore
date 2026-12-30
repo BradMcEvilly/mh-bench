@@ -1,0 +1,9 @@
+# Local study records must stay out of the public source tree.
+*.csv
+!scores-template.csv
+*.json
+!items.json
+*.txt
+*.zip
+pilot-decision.md
+private/
