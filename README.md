@@ -18,3 +18,18 @@ Official deterministic reference implementation and automated `pytest` autograde
 pip install -e ".[dev]"
 pytest
 ```
+
+## Proof comprehension study
+
+[Protocol and usage](examples/proof_understanding/SPEC.md) ·
+[Adversarial audit and planning simulations](examples/proof_understanding/AUDIT.md)
+
+This source-checkout example holds formal correctness fixed and varies the explanation
+given to human readers. The public examples include answer keys. Use fresh, private
+items and a separate pilot before collecting confirmatory data. No reader results
+are included.
+
+`paired_crossover_test` uses a two-sided paired t test. Identical inputs now
+return a conservative t = 0 and p = 1. A nonzero constant shift, unresolvable
+variation or invalid sample raises `ValueError`. The helper does not adjust for
+sequence or period effects.
