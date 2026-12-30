@@ -1,0 +1,58 @@
+[
+ {
+  "id": "f1",
+  "statement": "Maps f from X to Y and g back satisfy g(f(t)) = t for every t. Show that equal outputs of f imply equal inputs.",
+  "R": "Start with equal outputs of f at x and y. Apply g to both sides of that equality. The given equation at x identifies the left side with x. The equation at y identifies the right side with y. Chain those equalities to obtain x = y.",
+  "A": "Call g a left inverse of f. A left inverse recovers the input from the output, so a collision cannot hide a difference. Apply g to the equal outputs. The recovery equations at x and y turn the two sides back into x and y, proving equality.",
+  "transfer": "A lab labels samples with E, then prints the labels with J. For approved samples u only, D(E(u)) = u. For labels v issued to approved samples only, K(J(v)) = v. Can two distinct approved samples have the same print? Justify every use of a guarantee.",
+  "key": ["No. From equal prints use K to recover equal labels, citing that both labels qualify.", "Use D on those labels to recover equal samples, citing approval. A justified composite decoder also earns both."],
+  "boundary": "Replace the recovery premise by f(g(t)) = t for every t in Y. Does the original conclusion follow? Prove or give a counterexample.",
+  "boundary_key": "No. Take X = {0,1}, Y = {0}, f constant 0 and g(0) = 0. The new equation holds while f(0) = f(1).",
+  "reconstruct": "Given f(x) = f(y), supply the intermediate equality before using the two recovery equations. Why does it hold?",
+  "reconstruct_key": "g(f(x)) = g(f(y)) by applying the same function to equal arguments.",
+  "audit_true": "The argument only needs the recovery equations at the two inputs under comparison.",
+  "audit_false": "The argument still works if f after g is the identity on Y instead of g after f on X."
+ },
+ {
+  "id": "f2",
+  "statement": "Some object satisfies P. Every object satisfying P also satisfies Q. Show that some single object satisfies both.",
+  "R": "Open the first premise to obtain an object x and evidence that P holds at x. Apply the second premise at x to this evidence to obtain Q at x. Pair the two pieces of evidence, and introduce the existential conclusion using x as its object.",
+  "A": "Use a shared witness, one object that carries all required properties. Choose x with P from the first premise. The second premise adds Q to that very x. No new choice is needed. Package both properties together under x to show that one object has both.",
+  "transfer": "Some ticket is urgent. Every urgent ticket has at least one reviewer. Anyone reviewing an urgent ticket can open that ticket. Must there be a ticket and a person such that the ticket is urgent and that person both reviews it and can open it? Justify the dependencies.",
+  "key": ["Yes. Fix an urgent ticket, then select a reviewer for that ticket.", "Apply access to that same ticket and person and retain urgency and review in the conclusion. Do not assume a universal reviewer."],
+  "boundary": "Keep existence of a P but replace the implication by existence of a Q. Must anything have both properties? Prove or give a counterexample.",
+  "boundary_key": "No. On {0,1} make P true only at 0 and Q true only at 1. Both exist and their intersection is empty.",
+  "reconstruct": "After obtaining x with evidence p of P(x), what produces Q(x), and which object closes the existential?",
+  "reconstruct_key": "Instantiate the implication at x and apply it to p. Return x with both proofs.",
+  "audit_true": "Only one instantiation of the universal implication is needed once a witness has been chosen.",
+  "audit_false": "We may replace the implication by a separate existence claim for Q and pair the evidence without further checks."
+ },
+ {
+  "id": "f3",
+  "statement": "For a sequence s indexed by natural numbers, P holds at its first state and passes from each state to the next. Show that P holds at every index.",
+  "R": "Consider the proposition P at state s(n) as a statement about n. At zero use the supplied evidence b. For the successor of m take the evidence for m and apply the supplied rule k at m. Natural number induction gives the statement at every index.",
+  "A": "Call P an invariant along the sequence. Establish it at the starting state using b. The rule k preserves it over each transition, taking evidence at m to evidence at its successor. Induction links these local guarantees to every index that can be reached from the start.",
+  "transfer": "A log has entries numbered 0, 1, 2, … . Entries 0 and 1 are readable. When entry n is readable, entry n+2 is readable. Does this guarantee every entry is readable? Supply a proof covering every index.",
+  "key": ["Yes. Establish the two starts for even and odd chains, or establish a consecutive pair at zero.", "Induct using the +2 rule on both chains and justify coverage, or shift the pair by one using its second member and the rule on its first."],
+  "boundary": "Keep the successor rule but remove the initial evidence. Is the conclusion forced? Prove or give a counterexample.",
+  "boundary_key": "No. Use a constant sequence on a singleton and P always false. Each implication holds vacuously, but P fails at zero.",
+  "reconstruct": "What exactly is assumed in the successor branch, and how is evidence for the next index obtained?",
+  "reconstruct_key": "Assume P(s(m)) and apply k at m to that assumption to get P(s(m+1)).",
+  "audit_true": "The sequence may revisit states because induction is performed on the index.",
+  "audit_false": "The transition premise alone establishes the initial case by taking the index to be zero."
+ },
+ {
+  "id": "f4",
+  "statement": "Two maps f and g on X commute, meaning f(g(t)) = g(f(t)) for every t. If f(x) = x, prove f(g(x)) = g(x).",
+  "R": "Evaluate the first premise at x to get f(g(x)) equal to g(f(x)). Apply g to both sides of the second premise to get g(f(x)) equal to g(x). The right side of the first equality matches the left side of the second. Chain them to conclude.",
+  "A": "A fixed point is an input left unchanged by a map. Commuting maps preserve each other’s fixed points. To see why, move f past g at x by commutation. Inside g, f now acts on its fixed point x, so g(f(x)) reduces to g(x), as required.",
+  "transfer": "A set U has an update S, and a different set V has an update T. A translator H from U to V obeys T(H(u)) = H(S(u)) for every u. If S(S(a)) = a, must two T updates return H(a)? Justify. Must its least positive return time be two?",
+  "key": ["Yes to return. Apply the identity at a and S(a), giving T(T(H(a))) = H(S(S(a))) = H(a).", "No to least time. Give a valid collapse, for example S swaps two elements, V is a singleton, T is identity and H constant."],
+  "boundary": "Drop the commutation equation while keeping f(x) = x. Must f(g(x)) = g(x)? Prove or give a counterexample.",
+  "boundary_key": "No. On {0,1} let x = 0, f constant 0 and g constant 1. Then f fixes x but f(g(x)) = 0 differs from g(x) = 1.",
+  "reconstruct": "What intermediate expression links the start and finish? Name the justification for each equality.",
+  "reconstruct_key": "g(f(x)). First commute at x, then apply g to the given fixed-point equation.",
+  "audit_true": "Knowing the commutation equation only at x is enough for this particular conclusion.",
+  "audit_false": "The equation f(x) = x alone means f also fixes the output of every map applied to x."
+ }
+]

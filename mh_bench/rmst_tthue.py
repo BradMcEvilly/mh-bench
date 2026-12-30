@@ -85,20 +85,42 @@ def paired_crossover_test(
     treated_times: np.ndarray,
     alpha: float = 0.05,
 ) -> Dict[str, float]:
-    """Exact paired within-subject crossover inference (delta = control - treated)."""
+    """Two-sided paired t test of control minus treatment, one pair per reader.
+
+    This tests the mean difference without modeling sequence or carryover.
+    Identical pairs get a conservative no-evidence convention (t=0, p=1).
+    The zero-width interval in that case only describes the observed data.
+    A nonzero constant shift has no estimable t statistic and raises ValueError.
+    """
     c = np.asarray(control_times, dtype=np.float64)
     tr = np.asarray(treated_times, dtype=np.float64)
-    if c.shape != tr.shape or c.size < 2:
-        raise ValueError("control_times and treated_times must have matching length >= 2.")
+    if c.ndim != 1 or c.shape != tr.shape or c.size < 2:
+        raise ValueError("Expected matching one-dimensional samples of length >= 2.")
+    if not 0 < alpha < 1:
+        raise ValueError("alpha must be strictly between 0 and 1.")
+    if not (np.isfinite(c).all() and np.isfinite(tr).all()):
+        raise ValueError("Paired observations must be finite.")
 
-    diffs = c - tr
-    n = diffs.size
+    n = c.size
     df = n - 1
-    mean_delta = float(np.mean(diffs))
-    se = float(np.std(diffs, ddof=1) / np.sqrt(n))
-    t_stat = mean_delta / se if se > 0 else float("inf")
-    p_val = float(2.0 * stats.t.sf(abs(t_stat), df=df))
-    t_crit = float(stats.t.ppf(1.0 - alpha / 2.0, df=df))
+    with np.errstate(over="ignore", invalid="ignore"):
+        diffs = c - tr
+        mean_delta = float(np.mean(diffs))
+        se = float(np.std(diffs, ddof=1) / np.sqrt(n))
+    if not np.isfinite([mean_delta, se]).all():
+        raise ValueError("Nonfinite paired statistics. Rescale the data.")
+    if not np.any(diffs):
+        t_stat, p_val = 0.0, 1.0
+    else:
+        # A decimal shift can acquire spurious variation during subtraction.
+        noise = 2 * np.finfo(float).eps * np.maximum(np.abs(c), np.abs(tr))
+        if se == 0 or np.max(diffs - noise) <= np.min(diffs + noise):
+            raise ValueError("Nonzero paired differences have no resolvable variation.")
+        t_stat = mean_delta / se
+        p_val = float(2.0 * stats.t.sf(abs(t_stat), df=df))
+    t_crit = float(stats.t.isf(alpha / 2.0, df=df))
+    if not np.isfinite(t_crit):
+        raise ValueError("alpha too small for a finite critical value.")
     return {
         "n_experts": n,
         "df": df,
