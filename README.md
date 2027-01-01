@@ -1,6 +1,6 @@
-[![DOI](https://zenodo.org/badge/github/1508887107.svg)](https://doi.org/10.5281/zenodo.25574278)
+[![mh-bench v2.0.0 software DOI](https://zenodo.org/badge/github/1508887107.svg)](https://github.com/BradMcEvilly/mh-bench/releases/tag/v2.0.0)
 
-- **Software DOI (`mh-bench v2.0.0`):** `10.5281/zenodo.25574278` (https://doi.org/10.5281/zenodo.25574278)
+- **Software** [mh-bench v2.0.0](https://github.com/BradMcEvilly/mh-bench/releases/tag/v2.0.0) · DOI `10.5281/zenodo.25574278`
 - **White paper** [Machine Hermeneutics v2.0-rc3 (PDF)](https://deepsweep.ai/research/machine-hermeneutics-v2.0-rc3.pdf) · DOI `10.5281/zenodo.25574365`
 
 # mh-bench v2.0 — Machine Hermeneutics Verification Suite
